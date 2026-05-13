@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════
+   CSS VARIABLE DEFAULTS  (Default / Evolve theme)
+══════════════════════════════════════════════ */
+:root {
+  --primary:             #0d9488;
+  --primary-light:       #5eead4;
+  --primary-dark:        #0f766e;
+  --accent:              #f59e0b;
+  --bg:                  #f8fafc;
+  --surface:             #ffffff;
+  --surface-2:           #f1f5f9;
+  --text:                #0f172a;
+  --text-muted:          #64748b;
+  --border:              #e2e8f0;
+  --border-radius:       14px;
+  --transition-speed:    300ms;
+  --font-body:           'DM Sans', sans-serif;
+  --heading-font:        'DM Sans', sans-serif;
+  --shadow:              0 4px 16px rgba(13,148,136,0.08);
+  --font-size-body:      15px;
+  --line-height-body:    1.5;
+  --letter-spacing-body: 0;
+  --card-padding:        1.75rem;
+  --btn-radius:          12px;
+}
+
+/* ══════════════════════════════════════════════
+   GLOBAL BASE — reads CSS vars
+══════════════════════════════════════════════ */
+body {
+  font-family:    var(--font-body);
+  font-size:      var(--font-size-body);
+  line-height:    var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  background-color: var(--bg);
+  color:          var(--text);
+  transition:
+    background-color var(--transition-speed) ease,
+    color            calc(var(--transition-speed) * 0.5) ease,
+    font-size        var(--transition-speed) ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--heading-font);
+}
+
+/* ══════════════════════════════════════════════
+   ADAPTIVE COMPONENT CLASSES
+══════════════════════════════════════════════ */
+.adaptive-bg          { background-color: var(--bg); }
+.adaptive-surface     { background-color: var(--surface); }
+.adaptive-surface-2   { background-color: var(--surface-2); }
+.adaptive-text        { color: var(--text); }
+.adaptive-muted       { color: var(--text-muted); }
+.adaptive-border      { border-color: var(--border); }
+.adaptive-shadow      { box-shadow: var(--shadow); }
+.adaptive-radius      { border-radius: var(--border-radius); }
+
+/* Card — the main reusable surface */
+.adaptive-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: var(--card-padding);
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease,
+    box-shadow       var(--transition-speed) ease,
+    padding          var(--transition-speed) ease,
+    border-radius    var(--transition-speed) ease;
+}
+
+/* Heading inside a step card */
+.adaptive-heading {
+  font-family: var(--heading-font);
+  color: var(--text);
+  line-height: calc(var(--line-height-body) * 0.9);
+  transition: font-family var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.evolve-header-bg {
+  background-color: var(--primary-dark);
+  transition: background-color var(--transition-speed) ease;
+}
+
+.evolve-btn {
+  background-color: var(--primary);
+  color: white;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  transition:
+    background-color var(--transition-speed) ease,
+    border-radius    var(--transition-speed) ease,
+    transform 150ms ease;
+}
+.evolve-btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.evolve-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+  transform: none;
+}
+
+.evolve-progress {
+  background-color: var(--primary);
+  transition: background-color var(--transition-speed) ease;
+}
+
+/* ══════════════════════════════════════════════
+   CHIPS (choice buttons)
+══════════════════════════════════════════════ */
+.chip-sel {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: white;
+  transition:
+    border-color     var(--transition-speed) ease,
+    background-color var(--transition-speed) ease;
+}
+.chip-idle:hover {
+  border-color: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* ══════════════════════════════════════════════
+   SMOOTH TRANSITIONS — all elements
+══════════════════════════════════════════════ */
+*, *::before, *::after {
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease,
+    color            calc(var(--transition-speed) * 0.5) ease;
+}
+
+/* ══════════════════════════════════════════════
+   ████  PER-THEME OVERRIDES  ████
+   Applied via body class set by applyTheme()
+══════════════════════════════════════════════ */
+
+/* ── CRISIS ────────────────────────────────── */
+.theme-crisis .adaptive-card {
+  border-top: 3px solid var(--primary);
+}
+.theme-crisis .adaptive-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Disable decorative transitions in crisis — clarity first */
+.theme-crisis *, .theme-crisis *::before, .theme-crisis *::after {
+  transition-duration: 150ms !important;
+}
+
+/* ── DEPRESSION ─────────────────────────────── */
+.theme-depression .adaptive-card {
+  background-color: #fffef8;
+  border-color: #e8e0d5;
+  box-shadow: 0 12px 48px rgba(74,85,104,0.06);
+}
+.theme-depression .adaptive-heading {
+  font-family: 'Lora', serif;
+  font-weight: 500;
+  font-style: italic;
+  color: #2d3748;
+}
+/* Slower, warmer feel */
+.theme-depression *, .theme-depression *::before, .theme-depression *::after {
+  transition-duration: 600ms !important;
+}
+/* Warm left border on progress steps */
+.theme-depression .evolve-progress {
+  background: linear-gradient(90deg, #718096, #4a5568);
+}
+
+/* ── ANXIETY ────────────────────────────────── */
+.theme-anxiety .adaptive-card {
+  box-shadow: 0 2px 24px rgba(109,40,217,0.05);
+  border-color: #ede9fe;
+}
+.theme-anxiety .adaptive-heading {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* No surprise motion */
+.theme-anxiety *, .theme-anxiety *::before, .theme-anxiety *::after {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-duration: 500ms !important;
+}
+
+/* ── TRAUMA ─────────────────────────────────── */
+.theme-trauma .adaptive-card {
+  background-color: #fffef8;
+  border-color: #e8e0d0;
+  box-shadow: 0 4px 32px rgba(120,53,15,0.06);
+}
+.theme-trauma .adaptive-heading {
+  font-weight: 600;
+  color: #292524;
+}
+/* NO animations — predictability is safety for trauma */
+.theme-trauma *, .theme-trauma *::before, .theme-trauma *::after {
+  animation: none !important;
+  transition-duration: var(--transition-speed) !important;
+}
+.theme-trauma .evolve-btn:hover {
+  transform: none !important;
+}
+
+/* ── GRIEF ──────────────────────────────────── */
+.theme-grief .adaptive-card {
+  background-color: #ffffff;
+  border-color: #dee2e6;
+  box-shadow: 0 8px 40px rgba(100,116,139,0.06);
+}
+.theme-grief .adaptive-heading {
+  font-family: 'Lora', serif;
+  font-weight: 500;
+  font-style: italic;
+  color: #343a40;
+}
+/* Slow, gentle transitions */
+.theme-grief *, .theme-grief *::before, .theme-grief *::after {
+  transition-duration: 700ms !important;
+}
+
+/* ── GAMBLING ───────────────────────────────── */
+.theme-gambling .adaptive-card {
+  border-top: 2px solid var(--primary-light);
+  box-shadow: 0 4px 20px rgba(3,105,161,0.08);
+}
+.theme-gambling .adaptive-heading {
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+/* ── NEURODIVERSITY ─────────────────────────── */
+.theme-neuro .adaptive-card {
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 4px 20px rgba(124,58,237,0.07);
+}
+.theme-neuro .adaptive-heading {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+/* Chunked sections have clearer dividers */
+.theme-neuro hr,
+.theme-neuro [class*="border-t"] {
+  border-color: var(--border) !important;
+  border-top-width: 2px !important;
+}
+
+/* ── WELLBEING ──────────────────────────────── */
+.theme-wellbeing .adaptive-card {
+  box-shadow: 0 4px 20px rgba(5,150,105,0.08);
+}
+.theme-wellbeing .adaptive-heading {
+  font-weight: 700;
+  color: #065f46;
+}
+/* Faster, more energetic feel */
+.theme-wellbeing *, .theme-wellbeing *::before, .theme-wellbeing *::after {
+  transition-duration: 200ms !important;
+}
+
+/* ── MODERATE / MILD ────────────────────────── */
+.theme-moderate .adaptive-card,
+.theme-mild .adaptive-card {
+  box-shadow: 0 6px 28px rgba(0,0,0,0.06);
+}
+
+/* ══════════════════════════════════════════════
+   REDUCED MOTION — respects system preference
+══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
